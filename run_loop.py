@@ -76,18 +76,36 @@ def one_loop(version: str, text_id: str, noise: str, level: float, log) -> dict:
     }
 
 
+def _typed(row: dict) -> dict:
+    """CSV gives strings; restore the numbers needed for sorting and totals."""
+    for key in ("level", "cost_usd", "seconds", "cosine_sim"):
+        row[key] = float(row[key])
+    for key in ("input_tokens", "output_tokens"):
+        row[key] = int(row[key])
+    return row
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--version", required=True, choices=["A", "B"])
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--texts", nargs="*", help="e.g. t1 t2 (default: all)")
+    ap.add_argument("--resume", action="store_true",
+                    help="keep results/<V>.csv and run only the loops missing from it")
     a = ap.parse_args()
     texts = a.texts or sorted(p.stem for p in (ROOT / "texts").glob("t*.txt"))
     grid = [(t, n, lv) for t in texts for n, lv in CONDITIONS]
     (ROOT / "runs").mkdir(exist_ok=True)
     (ROOT / "results").mkdir(exist_ok=True)
-    rows = []
-    with open(ROOT / "runs" / f"log-{a.version}.jsonl", "w", encoding="utf-8") as log, \
+    out = ROOT / "results" / f"{a.version}.csv"
+    rows, mode = [], "w"
+    if a.resume and out.exists():
+        rows = [_typed(r) for r in csv.DictReader(open(out, encoding="utf-8"))]
+        done = {(r["text"], r["noise"], r["level"]) for r in rows}
+        grid = [g for g in grid if g not in done]
+        mode = "a"
+        print(f"resume: {len(rows)} loops kept, {len(grid)} to run")
+    with open(ROOT / "runs" / f"log-{a.version}.jsonl", mode, encoding="utf-8") as log, \
             ThreadPoolExecutor(a.workers) as pool:
         futures = {pool.submit(one_loop, a.version, t, n, lv, log): (t, n, lv)
                    for t, n, lv in grid}
@@ -106,7 +124,6 @@ def main() -> None:
     rows.sort(key=lambda r: (r["text"], order[(r["noise"], r["level"])]))
     for i, r in enumerate(rows, 1):
         r["id"] = i
-    out = ROOT / "results" / f"{a.version}.csv"
     with open(out, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, FIELDS)
         w.writeheader()

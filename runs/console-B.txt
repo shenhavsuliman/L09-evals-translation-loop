@@ -1,0 +1,26 @@
+[ 1/20] t1 none 0.0 cos 0.96 judge 4 OK
+[ 2/20] t1 char 0.2 cos 0.95 judge 3 OK
+[ 3/20] t1 char 0.4 cos -0.21 judge 1 FAIL
+[ 4/20] t1 word 0.2 cos 0.58 judge 1 FAIL
+[ 5/20] t2 none 0.0 cos 0.97 judge 5 OK
+[ 6/20] t2 char 0.2 cos 0.78 judge 1 FAIL
+[ 7/20] t2 char 0.4 cos 0.82 judge 1 FAIL
+[ 8/20] t1 word 0.4 cos -0.12 judge 1 FAIL
+[ 9/20] t3 none 0.0 cos 0.89 judge 5 OK
+[10/20] t2 word 0.2 cos 0.67 judge 1 FAIL
+[11/20] t2 word 0.4 cos 0.45 judge 1 FAIL
+[12/20] t3 char 0.2 cos 0.77 judge 2 FAIL
+[13/20] t3 char 0.4 ERROR Expecting ',' delimiter: line 1 column 442 (char 441)
+[14/20] t4 none 0.0 cos 0.91 judge 3 OK
+[15/20] t3 word 0.4 cos 0.45 judge 1 FAIL
+[16/20] t3 word 0.2 cos 0.59 judge 1 FAIL
+[17/20] t4 char 0.2 cos 0.67 judge 1 FAIL
+[18/20] t4 char 0.4 cos 0.75 judge 1 FAIL
+[19/20] t4 word 0.2 cos 0.62 judge 1 FAIL
+[20/20] t4 word 0.4 cos 0.46 judge 1 FAIL
+saved results\B.csv - runs/log-B.jsonl
+76 calls - 125k tokens in - 40.1k out - $0.21 - 7.0 agent-minutes
+resume: 19 loops kept, 1 to run
+[ 1/1] t3 char 0.4 cos 0.80 judge 3 FAIL
+saved results\B.csv - runs/log-B.jsonl
+80 calls - 131k tokens in - 42.2k out - $0.22 - 7.4 agent-minutes

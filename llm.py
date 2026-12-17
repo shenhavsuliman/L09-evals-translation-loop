@@ -4,8 +4,21 @@ import re
 import shutil
 import subprocess
 import time
+from pathlib import Path
 
-CLAUDE = shutil.which("claude") or "claude"
+
+def _find_claude() -> str:
+    """On Windows npm installs a claude.CMD shim; cmd.exe drops empty arguments and
+    mangles UTF-8, so call the real claude.exe behind it when it exists."""
+    found = shutil.which("claude") or "claude"
+    if found.lower().endswith(".cmd"):
+        exe = Path(found).parent / "node_modules/@anthropic-ai/claude-code/bin/claude.exe"
+        if exe.exists():
+            return str(exe)
+    return found
+
+
+CLAUDE = _find_claude()
 BASE_FLAGS = [
     "--output-format", "json",
     "--tools", "",                 # translators and judge need no tools
