@@ -1,0 +1,15 @@
+Step 7 self-check: judge (sonnet, versions/judge.md) on ORIG vs R3
+ORIG: Dr. Cohen did not approve the budget for 2025, because the report arrived late.
+R3:   Dr. Kahn approved the budget for 2025, although the report arrived late.
+
+{
+ "score": 1,
+ "meaning_preserved": false,
+ "names_ok": false,
+ "numbers_ok": true,
+ "negation_ok": false,
+ "invented": false,
+ "cosine_sim": 0.685,
+ "levenshtein_sim": 0.759,
+ "reason": "Negation lost: 'did not approve' became 'approved', reversing the meaning; causal 'because' became concessive 'although'; name changed from Cohen to Kahn; year 2025 kept."
+}
